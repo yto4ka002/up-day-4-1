@@ -11,3 +11,11 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::post('/logout', [AccountController::class, 'logout'])->middleware('auth');
+
+Route::middleware('auth')->controller(\App\Http\Controllers\EnrollmentController::class)->group(function () {
+    Route::get('/dashboard', 'dashboard')->name('dashboard');
+    Route::view('/apply', 'apply');
+    Route::post('/apply', 'store');
+    Route::post('/status/{item}', 'status');
+    Route::post('/review/{item}', 'review');
+});
